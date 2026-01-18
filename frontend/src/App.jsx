@@ -12,14 +12,14 @@ import AllocationView from './pages/AllocationView';
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem('token');
-  if (!token) return <Navigate to="/adminn/login" replace />;
+  if (!token) return <Navigate to="/admin/login" replace />;
   return children;
 };
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const isAdminPath = location.pathname.startsWith('/admin') && location.pathname !== '/adminn/login';
+  const isAdminPath = location.pathname.startsWith('/admin') && location.pathname !== '/admin/login';
   const token = localStorage.getItem('token');
 
   const navLinks = [
@@ -33,7 +33,7 @@ function App() {
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = '/adminn/login';
+    window.location.href = '/admin/login';
   };
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
